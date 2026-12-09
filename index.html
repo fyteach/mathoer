@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QCC Math &amp; CS OER Library — Queensborough Community College</title>
+  <meta
+    name="description"
+    content="Open Educational Resources (OER) and Zero Textbook Cost (ZTC) textbooks, workbooks, and lab guides used in Mathematics (MA) and Computer Science (CS) courses at Queensborough Community College (CUNY)."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#catalog">Skip to OER catalog</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="QCC Math OER Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="7" fill="currentColor" class="brand-mark-bg" />
+            <path d="M9 22.5L16 9.5L23 22.5" stroke="#C8922A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M11.5 18.5H20.5" stroke="#FAF9F6" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="16" cy="9.5" r="1.7" fill="#FAF9F6" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">QCC Math &amp; CS OER</span>
+          <span class="brand-sub">Mathematics &amp; Computer Science · CUNY</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul id="nav-links" class="nav-links">
+          <li><a href="#catalog">Book Catalog</a></li>
+          <li><a href="#pathways">Course Pathways</a></li>
+          <li><a href="#about-oer">About OER &amp; ZTC</a></li>
+          <li><a href="#for-faculty">For Faculty</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button id="suggest-btn" class="btn btn-outline btn-sm" type="button">
+          + Add / Suggest Book
+        </button>
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Toggle color theme"
+          title="Toggle light/dark theme"
+        >
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+        <button
+          id="mobile-menu-toggle"
+          class="icon-btn mobile-only"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Queensborough Community College · CUNY Zero Textbook Cost (ZTC)
+          </div>
+          <h1>Open Educational Resources for QCC Math &amp; CS</h1>
+          <p class="hero-lead">
+            Free, openly licensed Mathematics and Computer Science textbooks, workbooks, Jupyter projects, lecture notes, and lab guides authored and curated by the Department of Mathematics &amp; Computer Science.
+          </p>
+
+          <!-- Search Bar -->
+          <div class="hero-search" role="search">
+            <label for="search-input" class="sr-only">Search OER books by course code, title, author, or topic</label>
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search by course (e.g., MA-119, CS-100, CS-203), title, author, or topic…"
+              autocomplete="off"
+            />
+            <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>
+              &times;
+            </button>
+          </div>
+
+          <div class="hero-quick-hints">
+            <span>Popular courses:</span>
+            <button type="button" class="hint-chip" data-quick-course="MA-119">MA-119</button>
+            <button type="button" class="hint-chip" data-quick-course="MA-441">MA-441</button>
+            <button type="button" class="hint-chip" data-quick-course="MA-471">MA-471</button>
+            <button type="button" class="hint-chip" data-quick-course="CS-100">CS-100</button>
+            <button type="button" class="hint-chip" data-quick-course="CS-101">CS-101</button>
+            <button type="button" class="hint-chip" data-quick-course="CS-203">CS-203</button>
+            <button type="button" class="hint-chip" data-quick-course="CS-220">CS-220</button>
+          </div>
+        </div>
+
+        <aside class="hero-stats" aria-label="Collection overview">
+          <div class="stat-card">
+            <span class="stat-value" id="stat-books">—</span>
+            <span class="stat-label">Open Books &amp; Guides</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-courses">—</span>
+            <span class="stat-label">MA &amp; CS Courses Covered</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value" id="stat-faculty">—</span>
+            <span class="stat-label">QCC Faculty-Authored</span>
+          </div>
+          <div class="stat-card stat-card-accent">
+            <span class="stat-value">$0</span>
+            <span class="stat-label">Cost to QCC Students</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Interactive Course Pathways Strip -->
+    <section id="pathways" class="pathways-section">
+      <div class="container">
+        <div class="section-header-compact">
+          <div>
+            <h2>Find Books by QCC Course Pathway</h2>
+            <p>Select any course code to filter the OER catalog directly to materials used in that course.</p>
+          </div>
+          <button id="pathway-reset" class="link-btn" type="button" hidden>Show all courses</button>
+        </div>
+
+        <div id="pathways-grid" class="pathways-grid" aria-label="Course pathways">
+          <!-- Populated by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Main OER Catalog -->
+    <section id="catalog" class="catalog-section">
+      <div class="container">
+        <div class="catalog-controls">
+          <div class="control-row">
+            <div id="category-pills" class="pill-group" role="tablist" aria-label="Filter by subject">
+              <!-- Populated by js/app.js -->
+            </div>
+          </div>
+
+          <div class="control-row control-row-secondary">
+            <div id="origin-filters" class="chip-group" role="group" aria-label="Filter by source or type">
+              <button type="button" class="filter-chip active" data-origin="all">All Sources</button>
+              <button type="button" class="filter-chip" data-origin="qcc-faculty">QCC Faculty Authored</button>
+              <button type="button" class="filter-chip" data-origin="openstax">OpenStax Adopted</button>
+              <button type="button" class="filter-chip" data-origin="community">Open CS &amp; Community Texts</button>
+              <button type="button" class="filter-chip" data-origin="workbook">Workbooks &amp; Lab Guides</button>
+            </div>
+
+            <div class="control-right">
+              <div class="sort-wrap">
+                <label for="sort-select" class="sort-label">Sort:</label>
+                <select id="sort-select" class="sort-select">
+                  <option value="course-asc">Course Number (Low → High)</option>
+                  <option value="year-desc">Year (Newest First)</option>
+                  <option value="title-asc">Title (A → Z)</option>
+                </select>
+              </div>
+
+              <div class="view-toggle" role="group" aria-label="Display layout">
+                <button id="view-grid-btn" type="button" class="view-btn active" aria-pressed="true" title="Card grid view">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                  </svg>
+                  <span class="sr-only">Grid view</span>
+                </button>
+                <button id="view-table-btn" type="button" class="view-btn" aria-pressed="false" title="Course table view">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M3 6h18M3 12h18M3 18h18"></path>
+                  </svg>
+                  <span class="sr-only">Table view</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="results-bar">
+            <p id="results-count" class="results-count" aria-live="polite">Loading catalog…</p>
+            <button id="clear-filters-btn" class="link-btn" type="button" hidden>Reset all filters</button>
+          </div>
+        </div>
+
+        <div id="catalog-container" class="catalog-container">
+          <!-- Populated dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- About OER & ZTC -->
+    <section id="about-oer" class="info-section">
+      <div class="container">
+        <div class="info-grid">
+          <div class="info-main">
+            <span class="section-tag">Open Education at QCC</span>
+            <h2>Why Open Educational Resources Matter</h2>
+            <p>
+              Open Educational Resources (OER) are teaching and learning materials released under Creative Commons or public-domain licenses, granting students and faculty free, permanent access from day one of class.
+            </p>
+            <p>
+              Through CUNY's Zero Textbook Cost (ZTC) initiative, QCC Mathematics &amp; Computer Science faculty have authored original textbooks, workbooks, and Maple laboratory manuals tailored directly to Queensborough syllabi—and integrated peer-reviewed OpenStax texts with WeBWorK online homework.
+            </p>
+
+            <div class="pillars-grid">
+              <div class="pillar-card">
+                <h3>Day-One Free Access</h3>
+                <p>No access codes or costly bundles. Every student can read online or download PDFs immediately before the semester begins.</p>
+              </div>
+              <div class="pillar-card">
+                <h3>Syllabus-Aligned</h3>
+                <p>Faculty-written texts for MA-119, MA-121, MA-301, MA-321, MA-451, MA-461, MA-471, CS-100, and CS-101 match QCC's exact learning outcomes.</p>
+              </div>
+              <div class="pillar-card">
+                <h3>Openly Adaptable</h3>
+                <p>Creative Commons licensing empowers instructors to remix exercises, update examples, and share improvements across CUNY.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside id="for-faculty" class="faculty-card">
+            <span class="section-tag">For Instructors</span>
+            <h3>Contribute or Adopt an OER</h3>
+            <p>
+              Teaching a mathematics or computer science course at QCC? Browse the institutional repositories below or generate a formatted catalog entry to add your OER textbook, workbook, or lab manual to this site.
+            </p>
+
+            <ul class="resource-links">
+              <li>
+                <a href="https://academicworks.cuny.edu/qb_oers/" target="_blank" rel="noopener noreferrer">
+                  <span>
+                    <strong>CUNY Academic Works — QCC OER</strong>
+                    <small>Institutional repository of QCC faculty OER works</small>
+                  </span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://fyteach.github.io" target="_blank" rel="noopener noreferrer">
+                  <span>
+                    <strong>Fei's Teaching Website</strong>
+                    <small>Workbooks, lecture notes &amp; Maple lab guides</small>
+                  </span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://openstax.org/subjects/math" target="_blank" rel="noopener noreferrer">
+                  <span>
+                    <strong>OpenStax Mathematics Library</strong>
+                    <small>Peer-reviewed open precalculus, calculus &amp; statistics texts</small>
+                  </span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.qcc.cuny.edu/mathCS/" target="_blank" rel="noopener noreferrer">
+                  <span>
+                    <strong>QCC Math &amp; CS Department</strong>
+                    <small>Official syllabi, placement info &amp; faculty directory</small>
+                  </span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            </ul>
+
+            <button id="faculty-suggest-btn" class="btn btn-primary btn-full" type="button">
+              Create Catalog Entry for Your OER
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Department of Mathematics &amp; Computer Science</strong>
+        <p>Queensborough Community College · The City University of New York</p>
+        <p class="footer-address">222-05 56th Avenue, Science Building S-245, Bayside, NY 11364</p>
+      </div>
+      <div class="footer-meta">
+        <p>
+          Catalog data is maintained in <code>data/books.js</code>. Individual textbooks remain governed by their respective Creative Commons licenses.
+        </p>
+        <p class="footer-note">
+          Need to verify a section's required text? Always check your instructor's syllabus or CUNYfirst ZTC designation.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Book Detail Modal -->
+  <div id="book-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal="book-modal"></div>
+    <div class="modal-dialog">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close book details" data-close-modal="book-modal">
+        &times;
+      </button>
+      <div id="modal-content" class="modal-content">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Suggest Book Entry Modal -->
+  <div id="suggest-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="suggest-modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal="suggest-modal"></div>
+    <div class="modal-dialog modal-dialog-narrow">
+      <button id="suggest-close" class="modal-close" type="button" aria-label="Close form" data-close-modal="suggest-modal">
+        &times;
+      </button>
+      <div class="modal-content">
+        <span class="section-tag">Faculty Contribution Helper</span>
+        <h2 id="suggest-modal-title">Add an OER Book to the Catalog</h2>
+        <p class="modal-intro">
+          Fill in your resource details below to preview it live in the catalog or generate a ready-to-paste entry for <code>data/books.js</code>.
+        </p>
+
+        <form id="suggest-form" class="suggest-form">
+          <div class="form-row">
+            <label for="f-title">Book or Resource Title *</label>
+            <input id="f-title" name="title" type="text" required placeholder="e.g., Applied Calculus for QCC" />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="f-courses">Course Code(s) *</label>
+              <input id="f-courses" name="courses" type="text" required placeholder="e.g., MA-441 or CS-101" />
+            </div>
+            <div class="form-row">
+              <label for="f-year">Publication Year *</label>
+              <input id="f-year" name="year" type="number" min="2000" max="2035" value="2026" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="f-authors">Author(s) (comma-separated) *</label>
+            <input id="f-authors" name="authors" type="text" required placeholder="e.g., Jane Doe, John Smith" />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="f-category">Subject Category</label>
+              <select id="f-category" name="category">
+                <option value="algebra">Algebra &amp; Precalculus</option>
+                <option value="trigonometry">Trigonometry</option>
+                <option value="calculus">Calculus &amp; Diff. Eq.</option>
+                <option value="discrete-linear">Linear &amp; Discrete Math</option>
+                <option value="statistics-liberal">Statistics &amp; Liberal Arts</option>
+                <option value="cs-programming">CS: Programming</option>
+                <option value="cs-systems-data">CS: Systems, Data &amp; Theory</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="f-license">License</label>
+              <select id="f-license" name="license">
+                <option value="CC BY-NC-SA 4.0">CC BY-NC-SA 4.0</option>
+                <option value="CC BY 4.0">CC BY 4.0</option>
+                <option value="CC BY-SA 4.0">CC BY-SA 4.0</option>
+                <option value="Public Domain / CC0">Public Domain / CC0</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label for="f-url">Direct Access URL *</label>
+            <input id="f-url" name="url" type="url" required placeholder="https://academicworks.cuny.edu/qb_oers/..." />
+          </div>
+
+          <div class="form-row">
+            <label for="f-description">Short Description *</label>
+            <textarea id="f-description" name="description" rows="3" required placeholder="Briefly describe topics covered and how this book supports the course."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Preview &amp; Generate Entry</button>
+          </div>
+        </form>
+
+        <div id="json-output-wrap" class="json-output-wrap" hidden>
+          <div class="json-output-header">
+            <strong>Ready for <code>data/books.js</code> (and added to your current preview)</strong>
+            <button id="copy-json-btn" type="button" class="btn btn-outline btn-sm">Copy Snippet</button>
+          </div>
+          <pre id="json-output" class="json-output"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data/books.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
