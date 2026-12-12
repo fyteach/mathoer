@@ -32,7 +32,7 @@
     pathwaysGrid: document.getElementById("pathways-grid"),
     pathwayReset: document.getElementById("pathway-reset"),
     categoryPills: document.getElementById("category-pills"),
-    originFilters: document.getElementById("origin-filters"),
+    sourceSelect: document.getElementById("source-select"),
     sortSelect: document.getElementById("sort-select"),
     viewGridBtn: document.getElementById("view-grid-btn"),
     viewTableBtn: document.getElementById("view-table-btn"),
@@ -42,7 +42,6 @@
     bookModal: document.getElementById("book-modal"),
     modalContent: document.getElementById("modal-content"),
     suggestModal: document.getElementById("suggest-modal"),
-    suggestBtn: document.getElementById("suggest-btn"),
     facultySuggestBtn: document.getElementById("faculty-suggest-btn"),
     suggestForm: document.getElementById("suggest-form"),
     jsonOutputWrap: document.getElementById("json-output-wrap"),
@@ -340,20 +339,15 @@
     el.pathwaysGrid.innerHTML = DATA.pathways
       .map((pathway) => {
         const chipsHtml = pathway.courses
-          .map((course, idx) => {
+          .map((course) => {
             const isActive = state.course === course;
-            const arrow =
-              pathway.id === "stem" && idx < pathway.courses.length - 1
-                ? `<span class="course-arrow" aria-hidden="true">→</span>`
-                : "";
-            return `<button type="button" class="course-chip${isActive ? " active" : ""}" data-course="${escapeHtml(course)}" aria-pressed="${isActive}">${escapeHtml(course)}</button>${arrow}`;
+            return `<button type="button" class="course-chip${isActive ? " active" : ""}" data-course="${escapeHtml(course)}" aria-pressed="${isActive}">${escapeHtml(course)}</button>`;
           })
           .join("");
 
         return `
-          <div class="pathway-card">
+          <div class="pathway-group">
             <h3 class="pathway-title">${escapeHtml(pathway.label)}</h3>
-            <p class="pathway-desc">${escapeHtml(pathway.description)}</p>
             <div class="course-chips">${chipsHtml}</div>
           </div>
         `;
@@ -681,10 +675,7 @@
     state.origin = "all";
     state.course = null;
     el.searchInput.value = "";
-
-    el.originFilters.querySelectorAll(".filter-chip").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.origin === "all");
-    });
+    el.sourceSelect.value = "all";
 
     renderAll();
   }
@@ -719,23 +710,17 @@
     renderCatalog();
   });
 
-  document.querySelectorAll("[data-quick-course]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const course = btn.dataset.quickCourse;
-      state.course = state.course === course ? null : course;
-      renderPathways();
-      renderCatalog();
-      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
-    });
-  });
-
   el.pathwaysGrid.addEventListener("click", (e) => {
     const chip = e.target.closest(".course-chip");
     if (!chip) return;
     const course = chip.dataset.course;
-    state.course = state.course === course ? null : course;
+    const isDeselect = state.course === course;
+    state.course = isDeselect ? null : course;
     renderPathways();
     renderCatalog();
+    if (!isDeselect) {
+      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
+    }
   });
 
   el.pathwayReset.addEventListener("click", () => {
@@ -752,13 +737,8 @@
     renderCatalog();
   });
 
-  el.originFilters.addEventListener("click", (e) => {
-    const chip = e.target.closest(".filter-chip");
-    if (!chip) return;
-    state.origin = chip.dataset.origin;
-    el.originFilters.querySelectorAll(".filter-chip").forEach((b) => {
-      b.classList.toggle("active", b === chip);
-    });
+  el.sourceSelect.addEventListener("change", (e) => {
+    state.origin = e.target.value;
     renderCatalog();
   });
 
@@ -808,14 +788,13 @@
     }
   });
 
-  // Suggest / Add OER modal
+  // Suggest / Add OER modal (opened from the faculty section)
   function openSuggestModal() {
     el.suggestModal.hidden = false;
     document.body.style.overflow = "hidden";
     document.getElementById("f-title").focus();
   }
 
-  el.suggestBtn.addEventListener("click", openSuggestModal);
   el.facultySuggestBtn.addEventListener("click", openSuggestModal);
 
   el.suggestForm.addEventListener("submit", (e) => {

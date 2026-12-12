@@ -39,17 +39,13 @@
 
       <nav class="site-nav" aria-label="Primary navigation">
         <ul id="nav-links" class="nav-links">
-          <li><a href="#catalog">Book Catalog</a></li>
-          <li><a href="#pathways">Course Pathways</a></li>
-          <li><a href="#about-oer">About OER &amp; ZTC</a></li>
-          <li><a href="#for-faculty">For Faculty</a></li>
+          <li><a href="#pathways">Browse by Course</a></li>
+          <li><a href="#catalog">Find Books</a></li>
+          <li><a href="#about-oer">About OER</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <button id="suggest-btn" class="btn btn-outline btn-sm" type="button">
-          + Add / Suggest Book
-        </button>
         <button
           id="theme-toggle"
           class="icon-btn"
@@ -88,71 +84,31 @@
         <div class="hero-copy">
           <div class="eyebrow">
             <span class="eyebrow-dot"></span>
-            Queensborough Community College · CUNY Zero Textbook Cost (ZTC)
+            Zero Textbook Cost (ZTC) · Queensborough Community College, CUNY
           </div>
-          <h1>Open Educational Resources for QCC Math &amp; CS</h1>
+          <h1>Free, open textbooks for QCC Math &amp; Computer Science courses</h1>
           <p class="hero-lead">
-            Free, openly licensed Mathematics and Computer Science textbooks, workbooks, Jupyter projects, lecture notes, and lab guides authored and curated by the Department of Mathematics &amp; Computer Science.
+            Every student gets free, permanent access from day one — no access codes, no cost.
+            Pick your course below to find its open textbook.
           </p>
 
-          <!-- Search Bar -->
-          <div class="hero-search" role="search">
-            <label for="search-input" class="sr-only">Search OER books by course code, title, author, or topic</label>
-            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8"></circle>
-              <path d="m21 21-4.3-4.3"></path>
-            </svg>
-            <input
-              id="search-input"
-              type="search"
-              placeholder="Search by course (e.g., MA-119, CS-100, CS-203), title, author, or topic…"
-              autocomplete="off"
-            />
-            <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>
-              &times;
-            </button>
-          </div>
-
-          <div class="hero-quick-hints">
-            <span>Popular courses:</span>
-            <button type="button" class="hint-chip" data-quick-course="MA-119">MA-119</button>
-            <button type="button" class="hint-chip" data-quick-course="MA-441">MA-441</button>
-            <button type="button" class="hint-chip" data-quick-course="MA-471">MA-471</button>
-            <button type="button" class="hint-chip" data-quick-course="CS-100">CS-100</button>
-            <button type="button" class="hint-chip" data-quick-course="CS-101">CS-101</button>
-            <button type="button" class="hint-chip" data-quick-course="CS-203">CS-203</button>
-            <button type="button" class="hint-chip" data-quick-course="CS-220">CS-220</button>
+          <div class="hero-stats-strip" aria-label="Collection overview">
+            <span class="stat-item"><strong id="stat-books">—</strong> open resources</span>
+            <span class="stat-item"><strong id="stat-courses">—</strong> courses covered</span>
+            <span class="stat-item"><strong id="stat-faculty">—</strong> QCC faculty-authored</span>
+            <span class="stat-item"><strong>$0</strong> cost to students</span>
           </div>
         </div>
-
-        <aside class="hero-stats" aria-label="Collection overview">
-          <div class="stat-card">
-            <span class="stat-value" id="stat-books">—</span>
-            <span class="stat-label">Open Books &amp; Guides</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-value" id="stat-courses">—</span>
-            <span class="stat-label">MA &amp; CS Courses Covered</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-value" id="stat-faculty">—</span>
-            <span class="stat-label">QCC Faculty-Authored</span>
-          </div>
-          <div class="stat-card stat-card-accent">
-            <span class="stat-value">$0</span>
-            <span class="stat-label">Cost to QCC Students</span>
-          </div>
-        </aside>
       </div>
     </section>
 
-    <!-- Interactive Course Pathways Strip -->
+    <!-- Course Quick-Pick -->
     <section id="pathways" class="pathways-section">
       <div class="container">
         <div class="section-header-compact">
           <div>
-            <h2>Find Books by QCC Course Pathway</h2>
-            <p>Select any course code to filter the OER catalog directly to materials used in that course.</p>
+            <h2>Find Books by Course</h2>
+            <p>Choose your QCC course code to see its open textbooks.</p>
           </div>
           <button id="pathway-reset" class="link-btn" type="button" hidden>Show all courses</button>
         </div>
@@ -167,22 +123,40 @@
     <section id="catalog" class="catalog-section">
       <div class="container">
         <div class="catalog-controls">
-          <div class="control-row">
-            <div id="category-pills" class="pill-group" role="tablist" aria-label="Filter by subject">
-              <!-- Populated by js/app.js -->
-            </div>
+          <div id="category-pills" class="pill-group" role="tablist" aria-label="Filter by subject">
+            <!-- Populated by js/app.js -->
           </div>
 
-          <div class="control-row control-row-secondary">
-            <div id="origin-filters" class="chip-group" role="group" aria-label="Filter by source or type">
-              <button type="button" class="filter-chip active" data-origin="all">All Sources</button>
-              <button type="button" class="filter-chip" data-origin="qcc-faculty">QCC Faculty Authored</button>
-              <button type="button" class="filter-chip" data-origin="openstax">OpenStax Adopted</button>
-              <button type="button" class="filter-chip" data-origin="community">Open CS &amp; Community Texts</button>
-              <button type="button" class="filter-chip" data-origin="workbook">Workbooks &amp; Lab Guides</button>
+          <div class="control-row">
+            <div class="search-box" role="search">
+              <label for="search-input" class="sr-only">Search OER books by course code, title, author, or topic</label>
+              <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Search by course (e.g., MA-119, CS-203), title, author, or topic…"
+                autocomplete="off"
+              />
+              <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>
+                &times;
+              </button>
             </div>
 
             <div class="control-right">
+              <div class="sort-wrap">
+                <label for="source-select" class="sort-label">Source:</label>
+                <select id="source-select" class="sort-select">
+                  <option value="all">All Sources</option>
+                  <option value="qcc-faculty">QCC Faculty</option>
+                  <option value="openstax">OpenStax</option>
+                  <option value="community">Open Community</option>
+                  <option value="workbook">Workbooks &amp; Guides</option>
+                </select>
+              </div>
+
               <div class="sort-wrap">
                 <label for="sort-select" class="sort-label">Sort:</label>
                 <select id="sort-select" class="sort-select">
@@ -214,7 +188,7 @@
 
           <div class="results-bar">
             <p id="results-count" class="results-count" aria-live="polite">Loading catalog…</p>
-            <button id="clear-filters-btn" class="link-btn" type="button" hidden>Reset all filters</button>
+            <button id="clear-filters-btn" class="link-btn" type="button" hidden>Clear all filters</button>
           </div>
         </div>
 
@@ -232,24 +206,21 @@
             <span class="section-tag">Open Education at QCC</span>
             <h2>Why Open Educational Resources Matter</h2>
             <p>
-              Open Educational Resources (OER) are teaching and learning materials released under Creative Commons or public-domain licenses, granting students and faculty free, permanent access from day one of class.
-            </p>
-            <p>
-              Through CUNY's Zero Textbook Cost (ZTC) initiative, QCC Mathematics &amp; Computer Science faculty have authored original textbooks, workbooks, and Maple laboratory manuals tailored directly to Queensborough syllabi—and integrated peer-reviewed OpenStax texts with WeBWorK online homework.
+              Open Educational Resources (OER) are teaching and learning materials released under Creative Commons licenses, giving every student free, permanent access from day one. Through CUNY's Zero Textbook Cost (ZTC) initiative, QCC faculty have authored original textbooks, workbooks, and Maple lab manuals tailored to Queensborough syllabi — and adopted peer-reviewed OpenStax texts.
             </p>
 
             <div class="pillars-grid">
               <div class="pillar-card">
                 <h3>Day-One Free Access</h3>
-                <p>No access codes or costly bundles. Every student can read online or download PDFs immediately before the semester begins.</p>
+                <p>Read online or download a PDF before the semester starts — no access codes or paid bundles.</p>
               </div>
               <div class="pillar-card">
                 <h3>Syllabus-Aligned</h3>
-                <p>Faculty-written texts for MA-119, MA-121, MA-301, MA-321, MA-451, MA-461, MA-471, CS-100, and CS-101 match QCC's exact learning outcomes.</p>
+                <p>Faculty-written texts match QCC's exact learning outcomes and course sequences.</p>
               </div>
               <div class="pillar-card">
                 <h3>Openly Adaptable</h3>
-                <p>Creative Commons licensing empowers instructors to remix exercises, update examples, and share improvements across CUNY.</p>
+                <p>Instructors can remix exercises, update examples, and share improvements across CUNY.</p>
               </div>
             </div>
           </div>
@@ -258,7 +229,7 @@
             <span class="section-tag">For Instructors</span>
             <h3>Contribute or Adopt an OER</h3>
             <p>
-              Teaching a mathematics or computer science course at QCC? Browse the institutional repositories below or generate a formatted catalog entry to add your OER textbook, workbook, or lab manual to this site.
+              Teaching a QCC math or CS course? Use the repositories below, or generate a ready-to-paste catalog entry for your textbook, workbook, or lab manual.
             </p>
 
             <ul class="resource-links">
