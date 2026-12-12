@@ -346,7 +346,7 @@ code {
 .hero {
   position: relative;
   overflow: hidden;
-  padding: 56px 0 48px;
+  padding: 20px 0 18px;
   border-bottom: 1px solid var(--border);
   background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
 }
@@ -374,15 +374,15 @@ code {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--gold);
   background: var(--gold-tint);
-  padding: 5px 12px;
+  padding: 3px 10px;
   border-radius: 999px;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 
 .eyebrow-dot {
@@ -393,18 +393,18 @@ code {
 }
 
 .hero h1 {
-  margin: 0 0 14px;
+  margin: 0 0 8px;
   font-family: var(--font-serif);
-  font-size: clamp(2.1rem, 4vw, 3.1rem);
-  line-height: 1.1;
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  line-height: 1.15;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--ink);
 }
 
 .hero-lead {
-  margin: 0 0 22px;
-  font-size: 1.04rem;
+  margin: 0 0 12px;
+  font-size: 0.95rem;
   color: var(--ink-secondary);
   max-width: 60ch;
 }
@@ -414,21 +414,21 @@ code {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 28px;
+  gap: 6px 22px;
 }
 
 .stat-item {
   display: inline-flex;
   align-items: baseline;
-  gap: 7px;
-  font-size: 0.9rem;
+  gap: 6px;
+  font-size: 0.82rem;
   color: var(--ink-muted);
   font-weight: 500;
 }
 
 .stat-item strong {
   font-family: var(--font-serif);
-  font-size: 1.45rem;
+  font-size: 1.05rem;
   font-weight: 700;
   line-height: 1;
   color: var(--gold);
@@ -493,48 +493,55 @@ code {
 
 /* ---------- Pathways Section ---------- */
 .pathways-section {
-  padding: 32px 0;
+  padding: 14px 0;
   border-bottom: 1px solid var(--border);
   background: var(--bg-subtle);
 }
 
 .section-header-compact {
   display: flex;
-  align-items: flex-end;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 18px;
+  gap: 10px 16px;
+  margin-bottom: 10px;
+}
+
+.section-header-compact > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 12px;
 }
 
 .section-header-compact h2 {
-  margin: 0 0 4px;
+  margin: 0;
   font-family: var(--font-serif);
-  font-size: 1.45rem;
+  font-size: 1.12rem;
   font-weight: 700;
 }
 
 .section-header-compact p {
   margin: 0;
-  font-size: 0.92rem;
+  font-size: 0.85rem;
   color: var(--ink-secondary);
 }
 
 .pathways-grid {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 8px;
 }
 
 .pathway-group {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 10px 18px;
+  gap: 5px 16px;
 }
 
 .pathway-title {
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 0.8rem;
   color: var(--ink);
   margin: 0;
   min-width: 230px;
@@ -550,9 +557,9 @@ code {
 
 .course-chip {
   font-family: var(--font-mono);
-  font-size: 0.79rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  padding: 5px 10px;
+  padding: 4px 9px;
   border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--bg);
@@ -577,14 +584,14 @@ code {
 
 /* ---------- Catalog Controls ---------- */
 .catalog-section {
-  padding: 40px 0 64px;
+  padding: 24px 0 56px;
 }
 
 .catalog-controls {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin-bottom: 24px;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
 .control-row {
