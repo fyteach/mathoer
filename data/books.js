@@ -1412,6 +1412,45 @@ window.QCC_OER_DATA = {
       },
       "courseNames": [],
       "courseSort": 9000
+    },
+    {
+      "id": "invitation-to-fractional-calculus",
+      "title": "Invitation to Fractional Calculus",
+      "shortTitle": "Fractional Calculus",
+      "subtitle": "Lecture Notes",
+      "courses": [],
+      "authors": [
+        "Lyubomir I. Boyadzhiev"
+      ],
+      "affiliation": "QCC Faculty",
+      "origin": "qcc-faculty",
+      "resourceType": "textbook",
+      "category": "calculus",
+      "year": 2026,
+      "edition": "Lecture Notes",
+      "license": "CC BY-NC 4.0",
+      "formats": [
+        "PDF"
+      ],
+      "repository": "CUNY Academic Works",
+      "url": "https://academicworks.cuny.edu/qb_oers/221/",
+      "description": "Fractional integrals, derivatives, and differential equations, for students who know standard calculus.",
+      "topics": [
+        "Special Functions",
+        "Riemann-Liouville Integral",
+        "Riemann-Liouville Derivative",
+        "Caputo Derivative",
+        "Fractional Differential Equations",
+        "Fractional Integral Equations"
+      ],
+      "motif": "integral",
+      "palette": {
+        "bg": "#2A2F4F",
+        "accent": "#F2A65A",
+        "ink": "#F8FAFC"
+      },
+      "courseNames": [],
+      "courseSort": 9000
     }
   ]
 };
