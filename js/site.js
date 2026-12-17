@@ -88,7 +88,7 @@ window.QCC_SITE = (function () {
     }
   });
 
-  /* ---------- "Last updated" in the footer (the date is in data/books.js) ---------- */
+  /* ---------- "Last updated" in the footer (the date is in data/books.toml) ---------- */
   const lastUpdated = window.QCC_OER_DATA && window.QCC_OER_DATA.lastUpdated;
   const lastUpdatedEl = document.getElementById("last-updated");
   if (lastUpdated && lastUpdatedEl) {

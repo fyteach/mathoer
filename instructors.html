@@ -181,8 +181,8 @@
       </a>
       <div class="footer-text">
         <p>This is not an official department website.</p>
-        <!--<p>This website was developed with the assistance of AI tools.</p>-->
         <p>Individual textbooks remain governed by their respective Creative Commons licenses.</p>
+        <p>This website was developed with the assistance of AI tools.</p>
       </div>
       <p id="last-updated" class="footer-date" hidden></p>
     </div>
@@ -199,7 +199,7 @@
         <span class="section-tag">Faculty Contribution Helper</span>
         <h2 id="suggest-modal-title">Add an OER Book to the Catalog</h2>
         <p class="modal-intro">
-          Fill in the details to get a ready-to-paste entry for <code>data/books.js</code>.
+          Fill in the details to get a catalog entry. Copy it and send it to the person who maintains this site.
         </p>
 
         <form id="suggest-form" class="suggest-form">
@@ -219,9 +219,35 @@
             </div>
           </div>
 
+          <label class="form-check">
+            <input id="f-no-course" name="noCourse" type="checkbox" />
+            <span><strong>Not tied to a course.</strong> If it would help in certain courses, list those instead.</span>
+          </label>
+
+          <div id="f-course-names-row" class="form-row">
+            <label for="f-course-names">Course Name(s) *</label>
+            <input id="f-course-names" name="courseNames" type="text" required aria-describedby="f-course-names-hint" placeholder="e.g., Analytic Geometry and Calculus I" />
+            <small id="f-course-names-hint" class="form-hint">Filled in for courses already in the catalog. For more than one, use commas and keep the same order.</small>
+          </div>
+
           <div class="form-row">
             <label for="f-authors">Author(s) (comma-separated) *</label>
             <input id="f-authors" name="authors" type="text" required placeholder="e.g., Jane Doe, John Smith" />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="form-row">
+              <label for="f-source">Source</label>
+              <select id="f-source" name="source">
+                <option value="qcc-faculty">QCC Faculty</option>
+                <option value="openstax">OpenStax</option>
+                <option value="community">Open Community</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="f-host">Publisher or Host Site *</label>
+              <input id="f-host" name="host" type="text" required value="CUNY Academic Works" placeholder="e.g., LibreTexts" />
+            </div>
           </div>
 
           <div class="form-grid-2">
@@ -257,7 +283,7 @@
 
           <div class="form-row">
             <label for="f-description">Short Description *</label>
-            <textarea id="f-description" name="description" rows="3" required placeholder="Briefly describe topics covered and how this book supports the course."></textarea>
+            <textarea id="f-description" name="description" rows="3" required placeholder="Briefly describe what it covers and how it helps students."></textarea>
           </div>
 
           <div class="form-actions">
@@ -265,12 +291,12 @@
           </div>
         </form>
 
-        <div id="json-output-wrap" class="json-output-wrap" hidden>
-          <div class="json-output-header">
-            <strong>Ready for <code>data/books.js</code></strong>
-            <button id="copy-json-btn" type="button" class="btn btn-outline btn-sm">Copy Snippet</button>
+        <div id="entry-output-wrap" class="entry-output-wrap" hidden>
+          <div class="entry-output-header">
+            <strong>Catalog entry for <code>data/books.toml</code></strong>
+            <button id="copy-entry-btn" type="button" class="btn btn-outline btn-sm">Copy Entry</button>
           </div>
-          <pre id="json-output" class="json-output"></pre>
+          <pre id="entry-output" class="entry-output" tabindex="0" aria-label="Catalog entry"></pre>
         </div>
       </div>
     </div>

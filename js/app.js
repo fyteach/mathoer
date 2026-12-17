@@ -14,6 +14,10 @@
   const { escapeHtml, copyToClipboard, openModal } = window.QCC_SITE;
   const MOTIFS = window.QCC_OER_MOTIFS || {};
 
+  // The course menu's value for books that aren't tied to a course (courses = [])
+  const GENERAL = "general";
+  const isGeneral = (book) => book.courses.length === 0;
+
   const state = {
     search: "",
     category: "all",
@@ -51,7 +55,7 @@
     const bg = (book.palette && book.palette.bg) || "#0B2545";
     const accent = (book.palette && book.palette.accent) || "#D4A353";
     const ink = (book.palette && book.palette.ink) || "#FFFFFF";
-    const primaryCourse = escapeHtml(book.courses[0] || "MATH");
+    const primaryCourse = escapeHtml(book.courses[0] || "GENERAL");
     // QCC faculty books carry the college name; every other book shows its own publisher
     const coverSource = escapeHtml(book.origin === "qcc-faculty" ? "QCC · CUNY OER" : book.repository || "Open Textbook");
     const shortTitle = escapeHtml(book.shortTitle || book.title).slice(0, 22);
@@ -85,7 +89,9 @@
 
     return books
       .filter((book) => {
-        if (state.course) {
+        if (state.course === GENERAL) {
+          if (!isGeneral(book)) return false;
+        } else if (state.course) {
           const hasCourse = book.courses.some(
             (c) => c.toLowerCase() === state.course.toLowerCase()
           );
@@ -113,7 +119,7 @@
           const haystack = [
             book.title,
             book.subtitle,
-            book.courses.join(" "),
+            isGeneral(book) ? GENERAL : book.courses.join(" "),
             book.courseNames.join(" "),
             book.authors.join(" "),
             book.description,
@@ -151,7 +157,7 @@
     el.statFaculty.textContent = String(facultyCount);
   }
 
-  // Course menu, grouped the way `pathways` groups them in data/books.js
+  // Course menu, grouped the way `pathways` groups them in data/books.toml
   function renderCourses() {
     const names = {};
     books.forEach((b) => b.courses.forEach((c, i) => (names[c] = names[c] || b.courseNames[i] || "")));
@@ -166,7 +172,8 @@
             .join("");
           return `<optgroup label="${escapeHtml(pathway.label)}">${options}</optgroup>`;
         })
-        .join("");
+        .join("") +
+      (books.some(isGeneral) ? `<option value="${GENERAL}">Not tied to a course</option>` : "");
     el.courseSelect.value = state.course || "";
   }
 
@@ -198,6 +205,12 @@
     return `<span class="course-badge${isCs ? " cs" : ""}">${escapeHtml(courseCode)}</span>`;
   }
 
+  function renderCourseBadges(book) {
+    return isGeneral(book)
+      ? `<span class="course-badge general">General</span>`
+      : book.courses.map(renderCourseBadge).join(" ");
+  }
+
   // "2nd Edition · 2019", but just "2021 Edition" when the year is already there
   function editionAndYear(book) {
     return book.edition.includes(book.year) ? book.edition : `${book.edition} · ${book.year}`;
@@ -218,7 +231,7 @@
       <div class="books-grid">
         ${list
           .map((book) => {
-            const courseBadges = book.courses.map(renderCourseBadge).join("");
+            const courseBadges = renderCourseBadges(book);
             const originMeta = getOriginMeta(book);
 
             const topicTags = book.topics
@@ -292,7 +305,7 @@
           <tbody>
             ${list
               .map((book) => {
-                const badges = book.courses.map(renderCourseBadge).join(" ");
+                const badges = renderCourseBadges(book);
                 return `
                   <tr>
                     <td><div class="book-badges">${badges}</div></td>
@@ -339,7 +352,7 @@
     );
 
     const category = DATA.categories.find((c) => c.id === state.category);
-    const note = state.course ? ` for ${state.course}` : state.category !== "all" && category ? ` in ${category.label}` : "";
+    const note = state.course === GENERAL ? " not tied to a course" : state.course ? ` for ${state.course}` : state.category !== "all" && category ? ` in ${category.label}` : "";
     el.resultsCount.textContent = `Showing ${filtered.length} of ${books.length} OER resources${note}`;
     el.clearFiltersBtn.hidden = !hasActiveFilters;
     el.searchClear.hidden = !state.search;
@@ -419,7 +432,7 @@
     const apa = buildApaCitation(book);
     const bibtex = buildBibtexCitation(book);
 
-    const courseBadges = book.courses.map(renderCourseBadge).join("");
+    const courseBadges = renderCourseBadges(book);
     const originMeta = getOriginMeta(book);
 
     const formatTags = book.formats
@@ -455,7 +468,11 @@
       <div class="modal-meta-grid">
         <div class="modal-meta-item">
           <span>QCC Course Alignment</span>
-          <strong>${escapeHtml(book.courses.join(", "))} — ${escapeHtml(book.courseNames.join(" / "))}</strong>
+          <strong>${
+            isGeneral(book)
+              ? "General resource, not tied to a course"
+              : `${escapeHtml(book.courses.join(", "))} — ${escapeHtml(book.courseNames.join(" / "))}`
+          }</strong>
         </div>
         <div class="modal-meta-item">
           <span>Repository / Host</span>
@@ -521,13 +538,17 @@
 
   /* ---------- Links to one course or one subject ---------- */
   // index.html#course=MA-119 and index.html#category=calculus open with that filter on.
+  // index.html#course=general shows the books that aren't tied to a course.
   function setHash(hash) {
     history.replaceState(null, "", hash ? `#${hash}` : location.href.split("#")[0]);
   }
 
   function readHash() {
     const [key, value] = location.hash.slice(1).split("=");
-    if (key === "course" && books.some((b) => b.courses.includes((value || "").toUpperCase()))) {
+    if (key === "course" && (value || "").toLowerCase() === GENERAL && books.some(isGeneral)) {
+      state.course = GENERAL;
+      state.category = "all";
+    } else if (key === "course" && books.some((b) => b.courses.includes((value || "").toUpperCase()))) {
       state.course = value.toUpperCase();
       state.category = "all";
     } else if (key === "category" && DATA.categories.some((c) => c.id === value)) {

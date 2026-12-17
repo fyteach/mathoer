@@ -1,0 +1,5 @@
+# Netlify runs this on each push to main.
+# If build.py finds a problem, nothing is published and the live site stays as it was.
+[build]
+  command = "python3 build.py"
+  publish = "."

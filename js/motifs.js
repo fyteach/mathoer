@@ -3,6 +3,16 @@
  * Each takes an accent color and draws in the middle of the 180 x 240 cover.
  */
 window.QCC_OER_MOTIFS = {
+  "algebra-grid": (accent) => `
+    <g stroke="${accent}" stroke-opacity="0.22" stroke-width="1">
+    <line x1="42" y1="112" x2="138" y2="112"/><line x1="42" y1="128" x2="138" y2="128"/><line x1="42" y1="144" x2="138" y2="144"/><line x1="42" y1="176" x2="138" y2="176"/>
+    <line x1="42" y1="112" x2="42" y2="176"/><line x1="58" y1="112" x2="58" y2="176"/><line x1="74" y1="112" x2="74" y2="176"/><line x1="106" y1="112" x2="106" y2="176"/><line x1="122" y1="112" x2="122" y2="176"/><line x1="138" y1="112" x2="138" y2="176"/>
+    </g>
+    <line x1="34" y1="160" x2="146" y2="160" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.3"/>
+    <line x1="90" y1="106" x2="90" y2="184" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.3"/>
+    <line x1="38" y1="170" x2="142" y2="118" stroke="${accent}" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="58" cy="160" r="3.4" fill="${accent}"/><circle cx="90" cy="144" r="3.4" fill="${accent}"/>
+  `,
   "parabola": (accent) => `
     <line x1="26" y1="168" x2="154" y2="168" stroke="${accent}" stroke-opacity="0.35" stroke-width="1"/>
     <line x1="90" y1="108" x2="90" y2="188" stroke="${accent}" stroke-opacity="0.35" stroke-width="1"/>
@@ -73,6 +83,14 @@ window.QCC_OER_MOTIFS = {
     <line x1="98" y1="120" x2="82" y2="172" stroke="${accent}" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/>
     <line x1="34" y1="184" x2="92" y2="184" stroke="${accent}" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
     <line x1="102" y1="184" x2="146" y2="184" stroke="${accent}" stroke-opacity="0.2" stroke-width="2" stroke-linecap="round"/>
+  `,
+  "terminal": (accent) => `
+    <rect x="40" y="114" width="100" height="66" rx="6" fill="${accent}" fill-opacity="0.12" stroke="${accent}" stroke-width="1.8"/>
+    <line x1="40" y1="128" x2="140" y2="128" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.2"/>
+    <circle cx="49" cy="121" r="2" fill="${accent}"/><circle cx="57" cy="121" r="2" fill="${accent}" fill-opacity="0.6"/><circle cx="65" cy="121" r="2" fill="${accent}" fill-opacity="0.35"/>
+    <path d="M 50 138 L 58 145 L 50 152" fill="none" stroke="${accent}" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="66" y1="152" x2="84" y2="152" stroke="${accent}" stroke-width="2.3" stroke-linecap="round"/>
+    <line x1="50" y1="166" x2="112" y2="166" stroke="${accent}" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round"/>
   `,
   "database-tables": (accent) => `
     <ellipse cx="90" cy="122" rx="40" ry="11" fill="${accent}" fill-opacity="0.16" stroke="${accent}" stroke-width="1.8"/>

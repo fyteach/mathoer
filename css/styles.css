@@ -694,6 +694,9 @@ code {
   background: #0f4c45;
   color: #ffffff;
 }
+.course-badge.general {
+  background: #475569;
+}
 [data-theme="dark"] .course-badge {
   background: #223b63;
   color: #e2e8f0;
@@ -701,6 +704,9 @@ code {
 [data-theme="dark"] .course-badge.cs {
   background: #134e4a;
   color: #ccfbf1;
+}
+[data-theme="dark"] .course-badge.general {
+  background: #334155;
 }
 
 .origin-badge {
@@ -1287,9 +1293,26 @@ code {
   gap: 5px;
 }
 
+.form-row[hidden] {
+  display: none;
+}
+
 .form-row label {
   font-size: 0.83rem;
   font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.form-check {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.83rem;
+  color: var(--ink-secondary);
+}
+
+.form-hint {
+  font-size: 0.78rem;
   color: var(--ink-secondary);
 }
 
@@ -1303,6 +1326,11 @@ code {
   font-size: 0.9rem;
 }
 
+.form-row input:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .form-row input:focus,
 .form-row select:focus,
 .form-row textarea:focus {
@@ -1311,13 +1339,13 @@ code {
   box-shadow: 0 0 0 3px var(--gold-tint);
 }
 
-.json-output-wrap {
+.entry-output-wrap {
   margin-top: 18px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
 }
 
-.json-output-header {
+.entry-output-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1326,7 +1354,7 @@ code {
   font-size: 0.84rem;
 }
 
-.json-output {
+.entry-output {
   margin: 0;
   padding: 12px;
   border-radius: var(--radius-sm);
