@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QCC Math &amp; CS OER Library — Queensborough Community College</title>
+  <meta
+    name="description"
+    content="Open Educational Resources (OER) and Zero Textbook Cost (ZTC) textbooks, workbooks, and lab guides used in Mathematics (MA) and Computer Science (CS) courses at Queensborough Community College (CUNY)."
+  />
+  <script>
+    // Set light or dark before the page is drawn, so it doesn't flash.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("qcc-oer-theme"); } catch (e) {}
+      document.documentElement.setAttribute("data-theme",
+        saved || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#catalog">Skip to OER catalog</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="7" fill="currentColor" class="brand-mark-bg" />
+            <path d="M9 22.5L16 9.5L23 22.5" stroke="#C8922A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M11.5 18.5H20.5" stroke="#FAF9F6" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="16" cy="9.5" r="1.7" fill="#FAF9F6" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">QCC Math &amp; CS OER</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" aria-current="page">Books</a></li>
+          <li><a href="instructors.html">For Instructors</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Toggle color theme"
+          title="Toggle light/dark theme"
+        >
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            Zero Textbook Cost (ZTC)
+          </div>
+          <h1>Open Educational Resources for QCC Math &amp; Computer Science courses</h1>
+          <p class="hero-lead">
+            This collection was developed to help QCC Mathematics and Computer Science faculty discover, share, and explore free and open educational materials relevant to our courses.
+          </p>
+          <p class="hero-lead">
+            No cost, no access codes. Browse every book below, or narrow the list by subject or course.
+          </p>
+
+          <div class="hero-stats-strip" aria-label="Collection overview">
+            <span class="stat-item"><strong id="stat-books">—</strong> open resources</span>
+            <span class="stat-item"><strong id="stat-courses">—</strong> courses covered</span>
+            <span class="stat-item"><strong id="stat-faculty">—</strong> QCC faculty-authored</span>
+            <span class="stat-item"><strong>$0</strong> cost to students</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main OER Catalog -->
+    <section id="catalog" class="catalog-section">
+      <div class="container">
+        <h2 class="sr-only">All books</h2>
+        <div class="catalog-controls">
+          <div id="category-pills" class="pill-group" role="group" aria-label="Filter by subject">
+            <!-- Populated by js/app.js -->
+          </div>
+
+          <div class="control-row">
+            <div class="search-box" role="search">
+              <label for="search-input" class="sr-only">Search OER books by course code, title, author, or topic</label>
+              <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Search by title, author, topic, or course…"
+                autocomplete="off"
+              />
+              <button id="search-clear" class="search-clear" type="button" aria-label="Clear search" hidden>
+                &times;
+              </button>
+            </div>
+
+            <div class="control-right">
+              <div class="sort-wrap">
+                <label for="course-select" class="sort-label">Course:</label>
+                <select id="course-select" class="sort-select">
+                  <option value="">All Courses</option>
+                  <!-- Populated by js/app.js -->
+                </select>
+              </div>
+
+              <div class="sort-wrap">
+                <label for="source-select" class="sort-label">Source:</label>
+                <select id="source-select" class="sort-select">
+                  <option value="all">All Sources</option>
+                  <option value="qcc-faculty">QCC Faculty</option>
+                  <option value="openstax">OpenStax</option>
+                  <option value="community">Open Community</option>
+                  <option value="workbook">Workbooks &amp; Guides</option>
+                </select>
+              </div>
+
+              <div class="view-toggle" role="group" aria-label="Display layout">
+                <button id="view-grid-btn" type="button" class="view-btn active" aria-pressed="true" title="Card grid view">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                  </svg>
+                  <span class="sr-only">Grid view</span>
+                </button>
+                <button id="view-table-btn" type="button" class="view-btn" aria-pressed="false" title="Course table view">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M3 6h18M3 12h18M3 18h18"></path>
+                  </svg>
+                  <span class="sr-only">Table view</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="results-bar">
+            <p id="results-count" class="results-count" aria-live="polite">Loading catalog…</p>
+            <button id="clear-filters-btn" class="link-btn" type="button" hidden>Clear all filters</button>
+          </div>
+        </div>
+
+        <div id="catalog-container" class="catalog-container">
+          <!-- Populated dynamically by js/app.js -->
+          <noscript>
+            <p>The catalog needs JavaScript. You can also browse the
+              <a href="https://academicworks.cuny.edu/qb_oers/">QCC collection on CUNY Academic Works</a>.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="index.html" class="footer-brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="7" class="footer-mark-bg" />
+          <path d="M9 22.5L16 9.5L23 22.5" stroke="#C8922A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M11.5 18.5H20.5" stroke="#FAF9F6" stroke-width="1.8" stroke-linecap="round" />
+          <circle cx="16" cy="9.5" r="1.7" fill="#FAF9F6" />
+        </svg>
+        QCC Math &amp; CS OER
+      </a>
+      <div class="footer-text">
+        <p>This is not an official department website.</p>
+        <!--<p>This website was developed with the assistance of AI tools.</p>-->
+        <p>Individual textbooks remain governed by their respective Creative Commons licenses.</p>
+      </div>
+      <p id="last-updated" class="footer-date" hidden></p>
+    </div>
+  </footer>
+
+  <!-- Book Detail Modal -->
+  <div id="book-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal="book-modal"></div>
+    <div class="modal-dialog">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close book details" data-close-modal="book-modal">
+        &times;
+      </button>
+      <div id="modal-content" class="modal-content">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data/books.js"></script>
+  <script src="js/motifs.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
