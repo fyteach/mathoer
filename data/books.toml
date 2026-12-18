@@ -853,3 +853,27 @@ description = "Fractional integrals, derivatives, and differential equations, fo
 topics = ["Special Functions", "Riemann-Liouville Integral", "Riemann-Liouville Derivative", "Caputo Derivative", "Fractional Differential Equations", "Fractional Integral Equations"]
 motif = "integral"
 palette = { bg = "#2A2F4F", accent = "#F2A65A", ink = "#F8FAFC" }
+
+[[books]]
+id = "ma114-workbook"
+title = "A Workbook for MA-114: College Algebra and Trigonometry for Technical Students"
+shortTitle = "MA-114 Workbook"
+subtitle = "College Algebra and Trigonometry for Technical Students"
+courses = ["MA-114"]
+courseSort = 114
+courseNames = ["College Algebra and Trigonometry for Technical Students"]
+authors = ["Robert Holt", "Francis Jordan", "Nam Jong Moh", "Fei Ye"]
+affiliation = "QCC Faculty"
+origin = "qcc-faculty"
+resourceType = "workbook"
+category = "algebra"
+year = 2024
+edition = "Version 2024.5.7"
+license = "CC BY-NC-SA 4.0"
+formats = ["PDF"]
+repository = "QCC Math & CS OER"
+url = "https://mathoer.netlify.app/oers/ma114_workbook_2024.pdf"
+description = "Notes and practice for MA-114, from unit conversions and matrices to trigonometry and vectors."
+topics = ["Unit Conversions", "Formulas & Variation", "Matrices", "Radicals & Complex Numbers", "Quadratic Functions", "Trigonometry", "Vectors"]
+motif = "matrix-vectors"
+palette = { bg = "#1D3557", accent = "#F4A261", ink = "#F8FAFC" }
